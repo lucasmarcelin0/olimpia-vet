@@ -1,0 +1,27 @@
+{% extends "diseases/base.html" %}
+
+{% block title %}Comparar doenças{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+  <div>
+    <p class="eyebrow">Similaridades e diferenças</p>
+    <h1>Grupos para revisão comparativa</h1>
+    <p class="lede">Agrupamentos iniciais por pistas de nome e tema. Depois vamos substituir por relações curadas, com diferenças clínicas e epidemiológicas.</p>
+  </div>
+</section>
+
+{% for tag, items in clusters.items() %}
+  <section class="cluster">
+    <h2>{{ tag }}</h2>
+    <div class="related-grid">
+      {% for disease in items %}
+        <a class="mini-card list-{{ disease.list_number }} {{ disease.species_info.class }}" href="{{ url_for('diseases.detail', disease_id=disease.id) }}">
+          <strong>{{ disease.name }}</strong>
+          <span><span class="species-chip {{ disease.species_info.class }}">{{ disease.species }}</span> <span class="list-chip list-{{ disease.list_number }}">Lista {{ disease.list_number }}</span></span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "diseases/base.html" %}
+
+{% block title %}{{ disease.name }}{% endblock %}
+
+{% block content %}
+<section class="detail-header">
+  <a class="back-link" href="{{ url_for('diseases.index') }}">Voltar ao catálogo</a>
+  <h1>{{ disease.name }}</h1>
+  <div class="badge-line">
+    <span class="badge species-badge {{ disease.species_info.class }}">{{ disease.species }}</span>
+    <span class="badge {{ disease.list_info.tone }}">Lista {{ disease.list_number }}</span>
+    {% for tag in disease.study_tags %}
+      <span class="badge soft">{{ tag }}</span>
+    {% endfor %}
+  </div>
+  <p class="lede">{{ disease.list_info.notification }}</p>
+</section>
+
+<section class="detail-grid">
+  <article class="study-block">
+    <h2>Agente e natureza</h2>
+    <p>{{ disease.agent_hint }}</p>
+  </article>
+  <article class="study-block">
+    <h2>Sinais para lembrar</h2>
+    <p>{{ disease.key_signs }}</p>
+  </article>
+  <article class="study-block">
+    <h2>Transmissão</h2>
+    <p>{{ disease.transmission }}</p>
+  </article>
+  <article class="study-block">
+    <h2>Diagnóstico</h2>
+    <p>{{ disease.diagnosis }}</p>
+  </article>
+  <article class="study-block">
+    <h2>Prevenção e conduta</h2>
+    <p>{{ disease.prevention }}</p>
+  </article>
+  <article class="study-block">
+    <h2>Comparar com</h2>
+    <p>{{ disease.comparison_notes }}</p>
+  </article>
+</section>
+
+<section>
+  <div class="section-heading">
+    <h2>Doenças relacionadas</h2>
+    <a href="{{ url_for('diseases.quiz', species=disease.species, list=disease.list_number) }}">Treinar este contexto</a>
+  </div>
+  <div class="related-grid">
+    {% for item in related %}
+      <a class="mini-card" href="{{ url_for('diseases.detail', disease_id=item.id) }}">
+        <strong>{{ item.name }}</strong>
+        <span>{{ item.species }} · Lista {{ item.list_number }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,876 @@
+:root {
+  --ink: #202124;
+  --muted: #626a73;
+  --line: #dfe3e8;
+  --paper: #fbfaf7;
+  --surface: #ffffff;
+  --green: #1f7a5a;
+  --red: #b43b3b;
+  --amber: #a86613;
+  --blue: #2f5f8f;
+  --teal: #246b73;
+  --purple: #7651a6;
+  --pink: #b84678;
+  --cyan: #16809a;
+  --orange: #c25f1d;
+  --shadow: 0 10px 28px rgba(32, 33, 36, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar {
+  align-items: center;
+  background: rgba(251, 250, 247, 0.94);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  padding: 16px clamp(18px, 4vw, 48px);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.brand {
+  font-weight: 800;
+}
+
+.nav {
+  display: flex;
+  gap: 18px;
+}
+
+.nav a {
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.page {
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 32px clamp(18px, 4vw, 48px) 64px;
+}
+
+.hero,
+.detail-header,
+.quiz-layout {
+  align-items: end;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr auto;
+  margin-bottom: 26px;
+}
+
+.hero.compact {
+  grid-template-columns: 1fr;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  line-height: 1;
+  margin: 0;
+  max-width: 850px;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  margin: 14px 0 0;
+  max-width: 760px;
+}
+
+.metric-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  min-width: 180px;
+  padding: 18px;
+}
+
+.metric-panel strong {
+  display: block;
+  font-size: 2.4rem;
+}
+
+.metric-panel span,
+.mini-card span {
+  color: var(--muted);
+}
+
+.summary-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.summary-card,
+.mini-card,
+.study-block {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.summary-card {
+  border-top: 4px solid var(--blue);
+  display: grid;
+  gap: 6px;
+}
+
+.summary-card.critical {
+  border-top-color: var(--red);
+  background: #fff1f1;
+}
+
+.summary-card.urgent {
+  border-top-color: var(--amber);
+  background: #fff7e7;
+}
+
+.summary-card.alert {
+  border-top-color: var(--teal);
+  background: #edfafa;
+}
+
+.summary-card.routine {
+  border-top-color: var(--green);
+  background: #edf8ef;
+}
+
+.summary-card strong {
+  font-size: 2rem;
+}
+
+.summary-card small {
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.filters {
+  align-items: end;
+  background: #eef3f1;
+  border: 1px solid #d5dfda;
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 0.7fr 1.2fr auto auto;
+  margin-bottom: 18px;
+  padding: 14px;
+}
+
+.species-strip {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(9, minmax(86px, 1fr));
+  margin-bottom: 18px;
+}
+
+.species-pill {
+  border: 1px solid var(--species-border);
+  border-left: 6px solid var(--species-border);
+  border-radius: 8px;
+  background: var(--species-bg);
+  color: var(--species-fg);
+  display: grid;
+  min-height: 92px;
+  padding: 10px;
+}
+
+.species-pill span {
+  font-size: 0.72rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.species-pill strong {
+  align-self: end;
+  font-size: 0.92rem;
+  line-height: 1.12;
+}
+
+.species-pill small {
+  font-size: 1.15rem;
+  font-weight: 850;
+}
+
+.disease-row:hover,
+.mini-card:hover,
+.summary-card:hover,
+.species-pill:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+label {
+  color: var(--muted);
+  display: grid;
+  font-size: 0.82rem;
+  font-weight: 700;
+  gap: 6px;
+}
+
+input,
+select,
+button,
+.button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  min-height: 42px;
+  padding: 10px 12px;
+}
+
+button,
+.button {
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 800;
+  text-align: center;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.button.ghost,
+button.ghost {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.disease-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.disease-row {
+  align-items: center;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  border-left: 6px solid transparent;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr minmax(220px, 0.55fr);
+  padding: 14px 16px;
+}
+
+.disease-row:last-child {
+  border-bottom: 0;
+}
+
+.disease-row strong {
+  display: block;
+}
+
+.disease-row p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.back-link,
+.section-heading a {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.badge-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.badge {
+  background: var(--ink);
+  border-radius: 999px;
+  color: #fff;
+  display: inline-flex;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 7px 10px;
+}
+
+.species-chip,
+.list-chip {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.75rem;
+  font-weight: 850;
+  line-height: 1;
+  min-height: 24px;
+  padding: 6px 9px;
+  vertical-align: middle;
+  white-space: normal;
+}
+
+.species-chip {
+  background: var(--species-bg);
+  border: 1px solid var(--species-border);
+  color: var(--species-fg);
+  margin-top: 7px;
+}
+
+.list-chip {
+  color: #fff;
+  margin-right: 6px;
+}
+
+.badge.soft {
+  background: #e8efe9;
+  color: #23433a;
+}
+
+.badge.critical {
+  background: var(--red);
+}
+
+.badge.urgent {
+  background: var(--amber);
+}
+
+.badge.alert {
+  background: var(--teal);
+}
+
+.badge.routine {
+  background: var(--green);
+}
+
+.list-1 {
+  --list-color: var(--red);
+}
+
+.list-2 {
+  --list-color: var(--orange);
+}
+
+.list-3 {
+  --list-color: var(--cyan);
+}
+
+.list-4 {
+  --list-color: var(--green);
+}
+
+.disease-row.list-1,
+.mini-card.list-1,
+.quiz-card.list-1 {
+  border-left-color: var(--red);
+}
+
+.disease-row.list-2,
+.mini-card.list-2,
+.quiz-card.list-2 {
+  border-left-color: var(--orange);
+}
+
+.disease-row.list-3,
+.mini-card.list-3,
+.quiz-card.list-3 {
+  border-left-color: var(--cyan);
+}
+
+.disease-row.list-4,
+.mini-card.list-4,
+.quiz-card.list-4 {
+  border-left-color: var(--green);
+}
+
+.list-chip.list-1 {
+  background: var(--red);
+}
+
+.list-chip.list-2 {
+  background: var(--orange);
+}
+
+.list-chip.list-3 {
+  background: var(--cyan);
+}
+
+.list-chip.list-4 {
+  background: var(--green);
+}
+
+.species-bees {
+  --species-bg: #fff1b8;
+  --species-fg: #6d4a00;
+  --species-border: #e1b31a;
+}
+
+.species-birds {
+  --species-bg: #dff5ff;
+  --species-fg: #07526a;
+  --species-border: #55b7d7;
+}
+
+.species-cattle {
+  --species-bg: #e7f4cc;
+  --species-fg: #385909;
+  --species-border: #8eb947;
+}
+
+.species-camelids {
+  --species-bg: #ffe5c7;
+  --species-fg: #79410b;
+  --species-border: #d78936;
+}
+
+.species-equids {
+  --species-bg: #eee4ff;
+  --species-fg: #4e2c81;
+  --species-border: #9974ce;
+}
+
+.species-rabbits {
+  --species-bg: #ffe4ee;
+  --species-fg: #8b2751;
+  --species-border: #d66b96;
+}
+
+.species-multiple {
+  --species-bg: #e4f7ef;
+  --species-fg: #185c42;
+  --species-border: #48a77c;
+}
+
+.species-small-ruminants {
+  --species-bg: #e6e9ff;
+  --species-fg: #2e3a8a;
+  --species-border: #7382df;
+}
+
+.species-swine {
+  --species-bg: #ffe0da;
+  --species-fg: #8d311f;
+  --species-border: #dc705d;
+}
+
+.species-badge {
+  background: var(--species-border);
+  color: #151515;
+}
+
+.detail-header {
+  align-items: start;
+  grid-template-columns: 1fr;
+}
+
+.detail-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 28px;
+}
+
+.study-block p {
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.section-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.related-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mini-card {
+  border-left: 6px solid transparent;
+  display: grid;
+  gap: 8px;
+}
+
+.quiz-layout {
+  align-items: start;
+  grid-template-columns: minmax(220px, 0.35fr) 1fr;
+}
+
+.quiz-side,
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 8px solid transparent;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.quiz-side h1 {
+  font-size: 2rem;
+}
+
+.mode-switch {
+  background: #eef3f1;
+  border-radius: 8px;
+  display: grid;
+  gap: 4px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 18px 0;
+  padding: 4px;
+}
+
+.mode-switch a {
+  border-radius: 6px;
+  color: var(--muted);
+  font-weight: 800;
+  padding: 9px;
+  text-align: center;
+}
+
+.mode-switch a.active {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.mode-switch button {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted);
+  min-height: 38px;
+  padding: 9px;
+}
+
+.mode-switch button.active {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.prompt {
+  background: var(--species-bg);
+  border: 1px solid var(--species-border);
+  border-radius: 8px;
+  color: var(--species-fg);
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  font-weight: 850;
+  line-height: 1.08;
+  margin: 18px 0;
+  padding: 24px;
+}
+
+.neutral-prompt {
+  background: #f4f6f8;
+  border-color: #cfd6de;
+  color: var(--ink);
+}
+
+.quiz-neutral {
+  border-left-color: #8a949e;
+}
+
+.prompt-context {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.answer-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.answer-grid button {
+  background: var(--surface);
+  color: var(--ink);
+  min-height: 74px;
+  text-align: left;
+}
+
+.answer-grid button:hover {
+  border-color: var(--ink);
+}
+
+.answer-grid small {
+  color: var(--muted);
+  display: block;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.result {
+  border-radius: 8px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  padding: 12px;
+}
+
+.result a {
+  display: block;
+  font-weight: 700;
+  margin-top: 6px;
+  text-decoration: underline;
+}
+
+.result.ok {
+  background: #e3f2e8;
+  color: #145333;
+}
+
+.result.miss {
+  background: #fae7e1;
+  color: #802d22;
+}
+
+.cluster {
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 20px;
+}
+
+.sort-toolbar {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(280px, 0.8fr) auto minmax(140px, 0.25fr);
+  margin-bottom: 18px;
+  padding: 14px;
+}
+
+.sort-mode-switch {
+  margin: 0;
+}
+
+.sort-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.sort-score {
+  border-left: 1px solid var(--line);
+  display: grid;
+  padding-left: 14px;
+}
+
+.sort-score strong {
+  font-size: 1.35rem;
+}
+
+.sort-score span,
+[data-sort-remaining] {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 750;
+}
+
+.sort-game {
+  align-items: start;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(270px, 0.38fr) 1fr;
+}
+
+.sort-pool {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  max-height: calc(100vh - 160px);
+  overflow: auto;
+  padding: 14px;
+  position: sticky;
+  top: 86px;
+}
+
+.card-pile {
+  display: grid;
+  gap: 8px;
+  min-height: 220px;
+}
+
+.sort-card {
+  background: #f8f9fb;
+  border: 1px solid #d5dbe3;
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: grab;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.22;
+  min-height: 0;
+  padding: 10px;
+  text-align: left;
+}
+
+.sort-card:active {
+  cursor: grabbing;
+}
+
+.sort-card.selected {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(118, 81, 166, 0.18);
+}
+
+.sort-card.correct {
+  background: #e3f2e8;
+  border-color: #50a36f;
+}
+
+.sort-card.incorrect {
+  background: #fae7e1;
+  border-color: #d86452;
+}
+
+.sort-board {
+  display: none;
+  gap: 14px;
+}
+
+.sort-board.active {
+  display: grid;
+}
+
+.sort-game[data-mode="list"] .sort-board.active {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.species-board.active {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sort-zone {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 7px solid var(--species-border, var(--list-color, var(--line)));
+  border-radius: 8px;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+.sort-zone header {
+  background: var(--species-bg, #f5f7f9);
+  border-bottom: 1px solid var(--line);
+  color: var(--species-fg, var(--ink));
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+}
+
+.sort-zone.list-1 header {
+  background: #fff1f1;
+}
+
+.sort-zone.list-2 header {
+  background: #fff7e7;
+}
+
+.sort-zone.list-3 header {
+  background: #edfafa;
+}
+
+.sort-zone.list-4 header {
+  background: #edf8ef;
+}
+
+.sort-zone header span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+.zone-body {
+  align-content: start;
+  display: grid;
+  gap: 8px;
+  min-height: 168px;
+  padding: 10px;
+}
+
+.dropzone.drag-over {
+  outline: 3px solid rgba(47, 95, 143, 0.24);
+  outline-offset: -4px;
+}
+
+@media (max-width: 820px) {
+  .topbar,
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero,
+  .quiz-layout,
+  .filters,
+  .disease-row,
+  .sort-toolbar,
+  .sort-game {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid,
+  .species-strip,
+  .detail-grid,
+  .related-grid,
+  .answer-grid,
+  .sort-game[data-mode="list"] .sort-board.active,
+  .species-board.active {
+    grid-template-columns: 1fr;
+  }
+
+  .sort-pool {
+    max-height: none;
+    position: static;
+  }
+
+  .sort-actions {
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 821px) and (max-width: 1120px) {
+  .species-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

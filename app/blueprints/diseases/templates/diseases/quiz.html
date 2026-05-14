@@ -1,0 +1,70 @@
+{% extends "diseases/base.html" %}
+
+{% block title %}Quiz{% endblock %}
+
+{% block content %}
+<section class="quiz-layout">
+  <aside class="quiz-side">
+    <h1>Quiz de memória</h1>
+    <p>Acertos: <strong>{{ stats.correct }}</strong> de <strong>{{ stats.answered }}</strong></p>
+    <div class="mode-switch">
+      <a class="{% if mode == 'list' %}active{% endif %}" href="{{ url_for('diseases.quiz', mode='list', species=selected_species, list=selected_list, q=query) }}">Lista</a>
+      <a class="{% if mode == 'species' %}active{% endif %}" href="{{ url_for('diseases.quiz', mode='species', species=selected_species, list=selected_list, q=query) }}">Espécie</a>
+      <a class="{% if mode == 'disease' %}active{% endif %}" href="{{ url_for('diseases.quiz', mode='disease', species=selected_species, list=selected_list, q=query) }}">Doença</a>
+    </div>
+    <form action="{{ url_for('diseases.reset_quiz') }}" method="post">
+      <button class="button ghost" type="submit">Zerar placar</button>
+    </form>
+  </aside>
+
+  <section class="quiz-card {% if mode != 'species' %}list-{{ disease.list_number }} {{ disease.species_info.class }}{% else %}quiz-neutral{% endif %}">
+    {% if result %}
+      <div class="result {% if result.is_correct %}ok{% else %}miss{% endif %}">
+        {% if result.is_correct %}
+          Correto.
+        {% else %}
+          Quase. Resposta correta: {{ result.correct_label }}.
+        {% endif %}
+        <a href="{{ url_for('diseases.detail', disease_id=result.disease.id) }}">Ver ficha de {{ result.disease.name }}</a>
+      </div>
+    {% endif %}
+
+    <p class="eyebrow">Pergunta</p>
+    {% if mode == "species" %}
+      <h2>Qual grupo de espécie corresponde a esta doença?</h2>
+    {% elif mode == "disease" %}
+      <h2>Qual doença acomete este grupo?</h2>
+    {% else %}
+      <h2>Em qual lista de notificação está esta doença?</h2>
+    {% endif %}
+    <div class="prompt {% if mode == 'species' %}neutral-prompt{% endif %}">
+      {% if mode == "disease" %}
+        <span class="prompt-context">Grupo de espécie</span>
+        {{ disease.species }}
+      {% else %}
+        {% if mode != "species" %}
+        <span class="prompt-context">{{ disease.species }}</span>
+        {% endif %}
+        {{ disease.name }}
+      {% endif %}
+    </div>
+
+    <form class="answer-grid" method="post">
+      <input type="hidden" name="mode" value="{{ mode }}">
+      <input type="hidden" name="disease_id" value="{{ disease.id }}">
+      {% for option in options %}
+        <button name="answer" value="{{ option }}" type="submit">
+          {% if mode == "list" %}
+            <span class="list-chip list-{{ option }}">Lista {{ option }}</span>
+            <small>{{ list_info[option|int].short }}</small>
+          {% elif mode == "species" %}
+            <span class="species-chip {{ species_info[option].class }}">{{ option }}</span>
+          {% else %}
+            {{ disease_by_id[option].name if disease_by_id is defined else option }}
+          {% endif %}
+        </button>
+      {% endfor %}
+    </form>
+  </section>
+</section>
+{% endblock %}

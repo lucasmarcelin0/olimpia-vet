@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Doenças de Notificação{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('diseases.index') }}">Olímpia Vet</a>
+      <nav class="nav">
+        <a href="{{ url_for('diseases.index') }}">Catálogo</a>
+        <a href="{{ url_for('diseases.quiz') }}">Quiz</a>
+        <a href="{{ url_for('diseases.sort_game') }}">Segregar</a>
+        <a href="{{ url_for('diseases.compare') }}">Comparar</a>
+      </nav>
+    </header>
+    <main class="page">
+      {% block content %}{% endblock %}
+    </main>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

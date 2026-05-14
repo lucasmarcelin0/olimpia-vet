@@ -1,0 +1,78 @@
+{% extends "diseases/base.html" %}
+
+{% block title %}Catálogo de doenças{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">IN MAPA nº 50/2013</p>
+    <h1>Doenças de notificação obrigatória</h1>
+    <p class="lede">Filtre por espécie, lista de notificação ou nome da doença para montar sessões de estudo bem focadas.</p>
+  </div>
+  <div class="metric-panel">
+    <strong>{{ diseases|length }}</strong>
+    <span>doenças no filtro atual</span>
+  </div>
+</section>
+
+<section class="summary-grid">
+  {% for number, info in list_info.items() %}
+    <a class="summary-card {{ info.tone }}" href="{{ url_for('diseases.index', list=number) }}">
+      <span>{{ info.title }}</span>
+      <strong>{{ counts_by_list[number] }}</strong>
+      <small>{{ info.short }}</small>
+    </a>
+  {% endfor %}
+</section>
+
+<section class="species-strip">
+  {% for species in species_options %}
+    <a class="species-pill {{ species_info[species].class }}" href="{{ url_for('diseases.index', species=species) }}">
+      <span>{{ species_info[species].accent }}</span>
+      <strong>{{ species }}</strong>
+      <small>{{ counts_by_species[species] }}</small>
+    </a>
+  {% endfor %}
+</section>
+
+<form class="filters" method="get">
+  <label>
+    Espécie
+    <select name="species">
+      <option value="">Todas</option>
+      {% for species in species_options %}
+        <option value="{{ species }}" {% if selected_species == species %}selected{% endif %}>{{ species }} ({{ counts_by_species[species] }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    Lista
+    <select name="list">
+      <option value="">Todas</option>
+      {% for number, info in list_info.items() %}
+        <option value="{{ number }}" {% if selected_list == number|string %}selected{% endif %}>{{ info.title }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    Buscar
+    <input type="search" name="q" value="{{ query }}" placeholder="Ex.: raiva, peste, brucelose">
+  </label>
+  <button type="submit">Filtrar</button>
+  <a class="button ghost" href="{{ url_for('diseases.quiz', species=selected_species, list=selected_list, q=query) }}">Estudar filtro</a>
+</form>
+
+<section class="disease-list">
+  {% for disease in diseases %}
+    <a class="disease-row list-{{ disease.list_number }} {{ disease.species_info.class }}" href="{{ url_for('diseases.detail', disease_id=disease.id) }}">
+      <div>
+        <strong>{{ disease.name }}</strong>
+        <span class="species-chip {{ disease.species_info.class }}">{{ disease.species }}</span>
+      </div>
+      <p><span class="list-chip list-{{ disease.list_number }}">{{ disease.list_info.title }}</span> {{ disease.list_info.short }}</p>
+    </a>
+  {% else %}
+    <p class="empty">Nenhuma doença encontrada para esse filtro.</p>
+  {% endfor %}
+</section>
+{% endblock %}

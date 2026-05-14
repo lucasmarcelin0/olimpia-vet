@@ -1,0 +1,82 @@
+{% extends "diseases/base.html" %}
+
+{% block title %}Segregar doenças{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+  <div>
+    <p class="eyebrow">Jogo de classificação</p>
+    <h1>Segregue as doenças nos grupos certos</h1>
+    <p class="lede">Classifique 5 doenças por vez. Ao conferir, as classificadas ficam no tabuleiro e o baralho traz o próximo lote sem repetir.</p>
+  </div>
+</section>
+
+<section class="sort-toolbar" data-sort-toolbar>
+  <div class="mode-switch sort-mode-switch">
+    <button class="active" type="button" data-sort-mode="list">Listas 1-4</button>
+    <button type="button" data-sort-mode="species">Espécies</button>
+  </div>
+  <div class="sort-actions">
+    <button type="button" data-sort-check>Conferir</button>
+    <button class="button ghost" type="button" data-sort-next>Próximas 5</button>
+    <button class="button ghost" type="button" data-sort-reset>Reiniciar</button>
+  </div>
+  <div class="sort-score" data-sort-score>
+    <strong>0</strong>
+    <span>classificadas</span>
+  </div>
+</section>
+
+<section class="sort-game" data-sort-game data-mode="list">
+  <aside class="sort-pool">
+    <div class="section-heading">
+      <h2>Baralho</h2>
+      <span data-sort-remaining>{{ diseases|length }} na reserva</span>
+    </div>
+    <div class="card-pile dropzone" data-sort-pool>
+    </div>
+    <div class="card-reserve" data-sort-reserve hidden>
+      {% for disease in diseases %}
+        <button
+          class="sort-card"
+          type="button"
+          draggable="true"
+          data-card-id="{{ disease.id }}"
+          data-list="{{ disease.list_number }}"
+          data-species="{{ disease.species }}"
+        >
+          {{ disease.name }}
+        </button>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <section class="sort-board active" data-board="list">
+    {% for number, info in list_info.items() %}
+      <div class="sort-zone list-{{ number }}" data-drop-kind="list" data-drop-value="{{ number }}">
+        <header>
+          <strong>{{ info.title }}</strong>
+          <span>{{ info.short }}</span>
+        </header>
+        <div class="dropzone zone-body"></div>
+      </div>
+    {% endfor %}
+  </section>
+
+  <section class="sort-board species-board" data-board="species">
+    {% for species in species_options %}
+      <div class="sort-zone {{ species_info[species].class }}" data-drop-kind="species" data-drop-value="{{ species }}">
+        <header>
+          <strong>{{ species }}</strong>
+          <span>{{ species_info[species].accent }}</span>
+        </header>
+        <div class="dropzone zone-body"></div>
+      </div>
+    {% endfor %}
+  </section>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/sort_game.js') }}"></script>
+{% endblock %}
